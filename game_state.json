@@ -1,0 +1,69 @@
+{
+    "p1_coins": 0,
+    "p2_coins": 0,
+    "p1_squad": [
+        {
+            "coins": 1000,
+            "id": "efdb_105723841325471",
+            "isim": "Declan Rice",
+            "kaynak_paket": "National Teams Selection European 12 Dec '24",
+            "mevki": "DMF",
+            "paket_adi": "National Teams Selection European 12 Dec '24",
+            "resim_url": "https://efimg.com/efootballhub22/images/player_cards/105723841325471_l.png",
+            "reyting": 84,
+            "on_market": false
+        },
+        {
+            "coins": 1000,
+            "id": "efdb_105701561113666",
+            "isim": "Robert Lewandowski",
+            "kaynak_paket": "Startup Campaign 12 Sep '24",
+            "mevki": "CF",
+            "paket_adi": "Startup Campaign 12 Sep '24",
+            "resim_url": "https://efimg.com/efootballhub22/images/player_cards/105701561113666_l.png",
+            "reyting": 84,
+            "on_market": false
+        }
+    ],
+    "p2_squad": [
+        {
+            "coins": 1000,
+            "id": "efdb_55069265399671",
+            "isim": "Fernando Muslera",
+            "kaynak_paket": "POTS Trendyol Süper Lig 24-25",
+            "mevki": "GK",
+            "paket_adi": "POTS Trendyol Süper Lig 24-25",
+            "resim_url": "https://efimg.com/efootballhub22/images/player_cards/55069265399671_l.png",
+            "reyting": 94,
+            "on_market": false
+        }
+    ],
+    "market": [],
+    "teams": {
+        "1": {
+            "name": "312.5",
+            "P": 0,
+            "O": 0,
+            "G": 0,
+            "UZ": 0,
+            "PENS": 0,
+            "M": 0,
+            "AG": 0,
+            "YG": 0
+        },
+        "2": {
+            "name": "Abo Cumba FC",
+            "P": 0,
+            "O": 0,
+            "G": 0,
+            "UZ": 0,
+            "PENS": 0,
+            "M": 0,
+            "AG": 0,
+            "YG": 0
+        }
+    },
+    "goal_kings": [],
+    "assist_kings": [],
+    "match_history": []
+}

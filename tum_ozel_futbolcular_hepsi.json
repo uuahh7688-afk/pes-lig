@@ -1,0 +1,842 @@
+[
+    {
+        "isim": "Lionel Messi",
+        "mevki": "SS",
+        "reyting": "90",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89138556575063_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Lionel Messi",
+        "mevki": "RWF",
+        "reyting": "89",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89136409091415_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Lionel Messi",
+        "mevki": "AMF",
+        "reyting": "89",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89062052470103_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Gareth Bale",
+        "mevki": "RWF",
+        "reyting": "88",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89133724764840_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Lionel Messi",
+        "mevki": "RWF",
+        "reyting": "88",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89133456301399_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Zlatan Ibrahimovic",
+        "mevki": "CF",
+        "reyting": "88",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89136140651034_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "George Best",
+        "mevki": "RWF",
+        "reyting": "88",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89136677522134_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Eden Hazard",
+        "mevki": "AMF",
+        "reyting": "88",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89137214427270_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Andres Iniesta",
+        "mevki": "LMF",
+        "reyting": "88",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89138288136169_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Jude Bellingham",
+        "mevki": "AMF",
+        "reyting": "87",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89138556700485_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Romario",
+        "mevki": "CF",
+        "reyting": "87",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89060978855375_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Karim Benzema",
+        "mevki": "CF",
+        "reyting": "87",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89061515600624_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Neymar Jr",
+        "mevki": "LWF",
+        "reyting": "87",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89061784067488_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Zico",
+        "mevki": "AMF",
+        "reyting": "87",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89063394774510_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Lionel Messi",
+        "mevki": "RWF",
+        "reyting": "87",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89129429769559_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Lionel Messi",
+        "mevki": "CF",
+        "reyting": "87",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89129698205015_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Lionel Messi",
+        "mevki": "CF",
+        "reyting": "87",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89133187865943_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Neymar Jr",
+        "mevki": "LWF",
+        "reyting": "87",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89133993205152_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Luis Suarez",
+        "mevki": "CF",
+        "reyting": "87",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89134261635137_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Bruno Fernandes",
+        "mevki": "AMF",
+        "reyting": "87",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89138019757152_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Lamine Yamal",
+        "mevki": "RWF",
+        "reyting": "87",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89138019858754_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Gianluigi Buffon",
+        "mevki": "GK",
+        "reyting": "87",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89138288133079_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Philipp Lahm",
+        "mevki": "RB",
+        "reyting": "87",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89138288138433_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Ronaldinho Gaucho",
+        "mevki": "AMF",
+        "reyting": "87",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89138288266704_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Marcel Desailly",
+        "mevki": "CB",
+        "reyting": "87",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89138288270047_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Cristiano Ronaldo",
+        "mevki": "CF",
+        "reyting": "87",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89138556572074_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Kylian Mbappe",
+        "mevki": "CF",
+        "reyting": "87",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89138556678270_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Rodri",
+        "mevki": "DMF",
+        "reyting": "87",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89138556678367_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Erling Haaland",
+        "mevki": "CF",
+        "reyting": "87",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89138556701095_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Antoine Griezmann",
+        "mevki": "SS",
+        "reyting": "86",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89132919465292_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Cristiano Ronaldo",
+        "mevki": "CF",
+        "reyting": "86",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89135066911146_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Gabriel Magalhaes",
+        "mevki": "CB",
+        "reyting": "86",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89138019807847_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Antoine Semenyo",
+        "mevki": "LMF",
+        "reyting": "86",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89138019820906_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "K. Kvaratskhelia",
+        "mevki": "LWF",
+        "reyting": "86",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89138019825360_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Ronaldinho Gaucho",
+        "mevki": "LWF",
+        "reyting": "86",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89067152870864_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Fabio Cannavaro",
+        "mevki": "CB",
+        "reyting": "86",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89063126342373_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Patrick Vieira",
+        "mevki": "DMF",
+        "reyting": "86",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89065005387197_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Lionel Messi",
+        "mevki": "RWF",
+        "reyting": "86",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89067958050135_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Kylian Mbappe",
+        "mevki": "LWF",
+        "reyting": "86",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89068226588798_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Lionel Messi",
+        "mevki": "RWF",
+        "reyting": "86",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89129161334103_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Mohamed Salah",
+        "mevki": "RMF",
+        "reyting": "86",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89135066963747_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Cole Palmer",
+        "mevki": "RMF",
+        "reyting": "86",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89135067044780_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Lamine Yamal",
+        "mevki": "RWF",
+        "reyting": "86",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89135067068738_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Federico Dimarco",
+        "mevki": "LMF",
+        "reyting": "86",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89138019804326_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Declan Rice",
+        "mevki": "CMF",
+        "reyting": "86",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89138019805599_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Steven Gerrard",
+        "mevki": "CMF",
+        "reyting": "85",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89065273822644_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Samuel Eto o",
+        "mevki": "CF",
+        "reyting": "85",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89066347431386_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Francesco Totti",
+        "mevki": "AMF",
+        "reyting": "85",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89067689741763_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Frenkie de Jong",
+        "mevki": "CMF",
+        "reyting": "85",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89129966741622_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Ronald Araujo",
+        "mevki": "RB",
+        "reyting": "85",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89129966765504_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Diego Maradona",
+        "mevki": "SS",
+        "reyting": "85",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89061247290863_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Ruud van Nistelrooij",
+        "mevki": "CF",
+        "reyting": "85",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89063931645407_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Claude Makelele",
+        "mevki": "DMF",
+        "reyting": "85",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89064200084194_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Hristo Stoichkov",
+        "mevki": "SS",
+        "reyting": "85",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89064468384045_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Frank Rijkaard",
+        "mevki": "DMF",
+        "reyting": "85",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89064736951784_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Paolo Maldini",
+        "mevki": "CB",
+        "reyting": "85",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89067421306306_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Neymar Jr",
+        "mevki": "LWF",
+        "reyting": "85",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89071179308448_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Rivaldo",
+        "mevki": "AMF",
+        "reyting": "85",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89072253144526_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Michael Owen",
+        "mevki": "CF",
+        "reyting": "85",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89073326886422_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "K. Heinz Rummenigge",
+        "mevki": "CF",
+        "reyting": "85",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89073863757293_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Marco van Basten",
+        "mevki": "CF",
+        "reyting": "85",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89074132192745_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Joshua Kimmich",
+        "mevki": "DMF",
+        "reyting": "85",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89130772048333_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Rafael Leao",
+        "mevki": "LMF",
+        "reyting": "85",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89131308929393_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Gabriel Martinelli",
+        "mevki": "LWF",
+        "reyting": "85",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89131577378214_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Lautaro Martinez",
+        "mevki": "CF",
+        "reyting": "85",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89132382660721_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Casemiro",
+        "mevki": "DMF",
+        "reyting": "85",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89132651030189_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Virgil van Dijk",
+        "mevki": "CB",
+        "reyting": "85",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89135066951464_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Ousmane Dembele",
+        "mevki": "CF",
+        "reyting": "85",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89135067017250_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Scott McTominay",
+        "mevki": "CMF",
+        "reyting": "85",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89135067023229_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "K. Kvaratskhelia",
+        "mevki": "LWF",
+        "reyting": "85",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89135067035344_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Pedri",
+        "mevki": "CMF",
+        "reyting": "85",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89135067039781_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Sadio Mane",
+        "mevki": "LWF",
+        "reyting": "85",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89137029898200_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Raul",
+        "mevki": "CF",
+        "reyting": "84",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89065542187382_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Wesley Sneijder",
+        "mevki": "AMF",
+        "reyting": "84",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89066615870262_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Adriano",
+        "mevki": "CF",
+        "reyting": "84",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89066884435465_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Esteban Cambiasso",
+        "mevki": "DMF",
+        "reyting": "84",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89073058450936_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Ansu Fati",
+        "mevki": "LWF",
+        "reyting": "84",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89129966766175_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Alphonso Davies",
+        "mevki": "LB",
+        "reyting": "84",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89130772069289_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Victor Osimhen",
+        "mevki": "CF",
+        "reyting": "84",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89135067033519_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Orkun Kokcu",
+        "mevki": "CMF",
+        "reyting": "84",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89138019820385_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Lothar Matthaus",
+        "mevki": "CMF",
+        "reyting": "84",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89063663209957_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Rafael Leao",
+        "mevki": "LMF",
+        "reyting": "84",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89069031903601_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Lautaro Martinez",
+        "mevki": "CF",
+        "reyting": "84",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89069300328561_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Paulo Dybala",
+        "mevki": "SS",
+        "reyting": "84",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89069568702539_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Kingsley Coman",
+        "mevki": "LWF",
+        "reyting": "84",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89069837151262_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "David Beckham",
+        "mevki": "RMF",
+        "reyting": "84",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89071984709041_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Frank Lampard",
+        "mevki": "AMF",
+        "reyting": "84",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89072790015452_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Roberto Carlos",
+        "mevki": "LB",
+        "reyting": "84",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89073595321804_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Filippo Inzaghi",
+        "mevki": "CF",
+        "reyting": "84",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89074400628164_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Thomas Muller",
+        "mevki": "AMF",
+        "reyting": "84",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89130771980042_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Jamal Musiala",
+        "mevki": "AMF",
+        "reyting": "84",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89130772077328_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Kai Havertz",
+        "mevki": "CF",
+        "reyting": "84",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89131577360202_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Hakan Calhanoglu",
+        "mevki": "CMF",
+        "reyting": "84",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89132382653161_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Christian Eriksen",
+        "mevki": "DMF",
+        "reyting": "84",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89132651028391_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Anthony Martial",
+        "mevki": "CF",
+        "reyting": "84",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89132651035231_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Aaron Wan-Bissaka",
+        "mevki": "RB",
+        "reyting": "84",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89132651102396_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "David Villa",
+        "mevki": "CF",
+        "reyting": "83",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89062857776404_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Klaus Augenthaler",
+        "mevki": "CB",
+        "reyting": "83",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89065810693651_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Diego Forlan",
+        "mevki": "CF",
+        "reyting": "83",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89066079129079_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Josko Gvardiol",
+        "mevki": "CB",
+        "reyting": "83",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89068495045728_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Gavi",
+        "mevki": "LMF",
+        "reyting": "83",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89068763496227_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Marcus Rashford",
+        "mevki": "CF",
+        "reyting": "83",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89070105636910_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Olivier Giroud",
+        "mevki": "CF",
+        "reyting": "83",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89131308848867_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Davide Calabria",
+        "mevki": "RB",
+        "reyting": "83",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89131308918013_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Fikayo Tomori",
+        "mevki": "CB",
+        "reyting": "83",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89131308923305_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Chris Smalling",
+        "mevki": "CB",
+        "reyting": "83",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89131845721409_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Bryan Cristante",
+        "mevki": "DMF",
+        "reyting": "83",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89131845744672_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Lorenzo Pellegrini",
+        "mevki": "CMF",
+        "reyting": "83",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89131845789248_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Tammy Abraham",
+        "mevki": "CF",
+        "reyting": "83",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89131845794218_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Henrikh Mkhitaryan",
+        "mevki": "CMF",
+        "reyting": "83",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89132382592000_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Stefan de Vrij",
+        "mevki": "CB",
+        "reyting": "83",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89132382592939_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Takehiro Tomiyasu",
+        "mevki": "RB",
+        "reyting": "82",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89070374083541_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Shunsuke Nakamura",
+        "mevki": "AMF",
+        "reyting": "82",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89130235068579_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Wei Qun",
+        "mevki": "RMF",
+        "reyting": "82",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89134798637047_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Peng Weiguo",
+        "mevki": "AMF",
+        "reyting": "82",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89134798637048_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Bergson",
+        "mevki": "CF",
+        "reyting": "82",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89138019757410_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Tomoki Hayakawa",
+        "mevki": "GK",
+        "reyting": "82",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89136946097691_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "G. de Arrascaeta",
+        "mevki": "AMF",
+        "reyting": "82",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89136946016341_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Xie Hui",
+        "mevki": "CF",
+        "reyting": "82",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89134798472959_l.png",
+        "kaynak_paket": "Özel Kart"
+    },
+    {
+        "isim": "Takehiro Tomiyasu",
+        "mevki": "LB",
+        "reyting": "82",
+        "resim_url": "https://efimg.com/efootballhub22/images/player_cards/89131577367509_l.png",
+        "kaynak_paket": "Özel Kart"
+    }
+]

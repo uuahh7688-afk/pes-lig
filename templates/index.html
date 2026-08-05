@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>PES 2018 2 Kişilik Lig & Pazar</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%);
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        h1 { 
+            color: #fde047; 
+            text-shadow: 0 0 25px rgba(250, 204, 21, 0.7), 0 0 10px rgba(236, 72, 153, 0.5); 
+            font-size: 2.3rem; 
+            margin: 5px 0; 
+            letter-spacing: 1px;
+        }
+        h2 { color: #38bdf8; font-size: 1.1rem; margin-bottom: 20px; font-weight: 500; text-shadow: 0 0 10px rgba(56, 189, 248, 0.4); }
+
+        .top-bar {
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(250, 204, 21, 0.3);
+            padding: 12px 25px;
+            border-radius: 14px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+            flex-wrap: wrap;
+        }
+        .player-info {
+            font-weight: bold;
+            color: #fde047;
+            font-size: 13px;
+            background: rgba(15, 23, 42, 0.8);
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(250, 204, 21, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: inset 0 0 10px rgba(250, 204, 21, 0.1);
+        }
+        .budget-input {
+            width: 80px;
+            padding: 4px;
+            font-size: 12px;
+            background: #020617;
+            color: #fde047;
+            border: 1px solid #facc15;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: bold;
+            outline: none;
+        }
+        .budget-save-btn {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #fff;
+            border: none;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 5px 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            transition: all 0.2s;
+        }
+        .budget-save-btn:hover { background: linear-gradient(135deg, #fbbf24, #f59e0b); transform: scale(1.05); }
+
+        .switch-btn {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: #fff;
+            border: none;
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+            transition: all 0.2s;
+        }
+        .switch-btn:hover { background: linear-gradient(135deg, #60a5fa, #3b82f6); transform: translateY(-1px); }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #94a3b8;
+            padding: 9px 22px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+            transition: all 0.25s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .tab-btn.active, .tab-btn:hover {
+            background: linear-gradient(135deg, #facc15, #eab308);
+            color: #0f172a;
+            border-color: #facc15;
+            box-shadow: 0 0 20px rgba(250, 204, 21, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .view-section { display: none; }
+        .view-section.active { display: block; }
+        
+        .controls-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            max-width: 600px;
+            margin: 0 auto 20px auto;
+            background: rgba(30, 41, 59, 0.75);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 22px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+        }
+        .control-row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            flex-wrap: wrap;
+        }
+        .btn {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #fff;
+            padding: 9px 18px;
+            font-size: 13px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+            transition: all 0.2s;
+        }
+        .btn:hover { background: linear-gradient(135deg, #fbbf24, #f59e0b); transform: translateY(-2px); }
+        .btn-random { background: linear-gradient(135deg, #ec4899, #be185d); box-shadow: 0 4px 15px rgba(236, 72, 153, 0.4); }
+        .btn-random:hover { background: linear-gradient(135deg, #f472b6, #ec4899); }
+        .btn-15 { background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4); }
+        .btn-15:hover { background: linear-gradient(135deg, #34d399, #10b981); }
+
+        select {
+            padding: 9px 14px;
+            font-size: 13px;
+            border-radius: 8px;
+            background-color: #020617;
+            color: #f8fafc;
+            border: 1px solid #38bdf8;
+            outline: none;
+            min-width: 180px;
+            font-weight: 500;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+        }
+
+        .players-container {
+            max-width: 95vw;
+            margin: 0 auto;
+            padding: 15px 10px 30px 10px;
+        }
+
+        .players-container.horizontal {
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            justify-content: flex-start;
+            gap: 20px;
+            scroll-behavior: smooth;
+        }
+        .players-container.horizontal::-webkit-scrollbar { height: 10px; }
+        .players-container.horizontal::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.8); border-radius: 5px; }
+        .players-container.horizontal::-webkit-scrollbar-thumb { background: #38bdf8; border-radius: 5px; }
+        .players-container.horizontal::-webkit-scrollbar-thumb:hover { background: #facc15; }
+
+        .players-container.vertical {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            max-width: 1200px;
+        }
+        
+        .player-card {
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            border: 2px solid #38bdf8;
+            border-radius: 14px;
+            min-width: 165px;
+            width: 165px;
+            height: 310px;
+            padding: 10px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.6), 0 0 15px rgba(56, 189, 248, 0.2);
+            cursor: pointer;
+            position: relative;
+            transition: all 0.25s ease;
+            flex-shrink: 0;
+        }
+        .player-card:hover { transform: translateY(-6px) scale(1.03); border-color: #facc15; box-shadow: 0 12px 30px rgba(0,0,0,0.7), 0 0 20px rgba(250, 204, 21, 0.4); }
+        .player-card.closed {
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            border-color: #93c5fd;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.6), 0 0 20px rgba(59, 130, 246, 0.5);
+        }
+        .player-card.closed .card-content { display: none; }
+        .card-back-text { font-size: 16px; font-weight: bold; color: #ffffff; text-shadow: 0 2px 6px rgba(0,0,0,0.6); }
+        .player-card .card-content { display: block; }
+        .player-card img { width: 70px; height: 70px; object-fit: contain; margin-bottom: 3px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5)); }
+        .player-card h3 { font-size: 12px; color: #f8fafc; margin: 3px 0 2px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: bold; }
+        .player-card p { font-size: 10px; color: #94a3b8; margin: 2px 0; }
+        
+        .pack-tag {
+            background: rgba(56, 189, 248, 0.15);
+            color: #38bdf8;
+            font-size: 9px;
+            font-weight: bold;
+            padding: 2px 4px;
+            border-radius: 4px;
+            margin: 2px 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: block;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+
+        .action-btn {
+            background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; font-size: 11px; font-weight: bold;
+            padding: 4px; border-radius: 6px; margin-top: 3px; cursor: pointer; width: 100%;
+            box-shadow: 0 3px 10px rgba(16, 185, 129, 0.4);
+            transition: all 0.2s;
+        }
+        .action-btn:hover { background: linear-gradient(135deg, #34d399, #10b981); }
+
+        .delete-btn {
+            background: linear-gradient(135deg, #ef4444, #dc2626); color: white; border: none; font-size: 11px; font-weight: bold;
+            padding: 4px; border-radius: 6px; margin-top: 3px; cursor: pointer; width: 100%;
+            box-shadow: 0 3px 10px rgba(239, 68, 68, 0.4);
+            transition: all 0.2s;
+        }
+        .delete-btn:hover { background: linear-gradient(135deg, #f87171, #ef4444); }
+
+        .market-badge {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: #fff;
+            font-size: 9px;
+            font-weight: bold;
+            padding: 2px 5px;
+            border-radius: 5px;
+            margin-top: 2px;
+            display: block;
+        }
+
+        .coin-input-group {
+            margin-top: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+        }
+        .coin-input {
+            width: 78px;
+            padding: 3px;
+            font-size: 11px;
+            background: #020617;
+            color: #fde047;
+            border: 1px solid #facc15;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: bold;
+            outline: none;
+        }
+        .save-coin-btn {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #fff;
+            border: none;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 3px 5px;
+            border-radius: 6px;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+        .save-coin-btn:hover { background: linear-gradient(135deg, #fbbf24, #f59e0b); }
+
+        .add-action-bar {
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .add-btn {
+            background: linear-gradient(135deg, #3b82f6, #2563eb); color: white; border: none; padding: 9px 18px; border-radius: 8px;
+            font-weight: bold; font-size: 13px; cursor: pointer; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+            transition: all 0.2s;
+        }
+        .add-btn:hover { background: linear-gradient(135deg, #60a5fa, #3b82f6); transform: translateY(-1px); }
+
+        .manual-btn {
+            background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; padding: 9px 18px; border-radius: 8px;
+            font-weight: bold; font-size: 13px; cursor: pointer; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+            transition: all 0.2s;
+        }
+        .manual-btn:hover { background: linear-gradient(135deg, #34d399, #10b981); transform: translateY(-1px); }
+
+        #modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(2, 6, 23, 0.85); backdrop-filter: blur(8px);
+            justify-content: center; align-items: center; z-index: 1000;
+        }
+        .modal-content {
+            background: linear-gradient(145deg, #1e293b, #0f172a); border: 2px solid #facc15;
+            padding: 30px; border-radius: 16px; text-align: center; width: 340px;
+            box-shadow: 0 0 30px rgba(250, 204, 21, 0.5);
+            max-height: 85vh; overflow-y: auto;
+        }
+        .modal-content img { width: 120px; height: 120px; object-fit: contain; margin-bottom: 10px; filter: drop-shadow(0 5px 10px rgba(0,0,0,0.5)); }
+        .modal-content h2 { color: #fde047; margin: 6px 0; font-size: 1.2rem; text-shadow: 0 0 10px rgba(250, 204, 21, 0.4); }
+        .modal-content p { color: #cbd5e1; font-size: 12px; margin: 4px 0; }
+        
+        .close-btn { margin-top: 15px; background: linear-gradient(135deg, #ef4444, #dc2626); color: white; border: none; padding: 7px 16px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 12px; box-shadow: 0 3px 10px rgba(239, 68, 68, 0.4); }
+        .close-btn:hover { background: linear-gradient(135deg, #f87171, #ef4444); }
+
+        .league-table {
+            width: 100%;
+            max-width: 850px;
+            margin: 0 auto 20px auto;
+            border-collapse: collapse;
+            background: rgba(30, 41, 59, 0.85);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+        }
+        .league-table th, .league-table td {
+            padding: 9px;
+            font-size: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .league-table th {
+            background: rgba(15, 23, 42, 0.9);
+            color: #fde047;
+            font-weight: bold;
+        }
+        .kings-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            max-width: 1000px;
+            margin: 0 auto 20px auto;
+        }
+        .king-card {
+            background: rgba(30, 41, 59, 0.85);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 12px;
+            padding: 15px;
+            width: 450px;
+            text-align: left;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+        }
+        .match-history-box {
+            max-width: 850px;
+            margin: 0 auto;
+            background: rgba(30, 41, 59, 0.85);
+            border: 1px solid rgba(250, 204, 21, 0.3);
+            border-radius: 12px;
+            padding: 15px;
+            text-align: left;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+        }
+
+        .squad-section {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto 25px auto;
+            text-align: left;
+        }
+        .squad-section-title {
+            color: #fde047;
+            font-size: 1.1rem;
+            border-bottom: 2px solid rgba(250, 204, 21, 0.4);
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(250, 204, 21, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>PES 2018 2 Kişilik Lig & Pazar</h1>
+    <h2 id="pack-title">Paket Aç ve Kadronu Kur</h2>
+
+    <div class="top-bar">
+        <div class="player-info">
+            <span>👤 312.5 (P1):</span>
+            <input type="number" id="p1-budget-input" class="budget-input" value="100000">
+            <button class="budget-save-btn" onclick="updateBudget(1)">💾</button>
+        </div>
+        <div class="player-info">
+            <span>👤 Abo Cumba FC (P2):</span>
+            <input type="number" id="p2-budget-input" class="budget-input" value="100000">
+            <button class="budget-save-btn" onclick="updateBudget(2)">💾</button>
+        </div>
+        <div>
+            <span id="active-turn-label" style="color: #38bdf8; font-weight: bold; margin-right: 10px; font-size: 12px; text-shadow: 0 0 8px rgba(56,189,248,0.5);">Sıra: 312.5</span>
+            <button class="switch-btn" onclick="toggleActivePlayer()">🔄 Değiştir</button>
+        </div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('pack')">🎁 Paket Açma</button>
+        <button class="tab-btn" onclick="switchTab('squad')">📋 Kadromuz</button>
+        <button class="tab-btn" onclick="switchTab('market')">🛒 Transfer Pazarı</button>
+        <button class="tab-btn" onclick="switchTab('league')">🏆 Lig & Krallıklar</button>
+    </div>
+
+    <div id="pack-view" class="view-section active">
+        <!-- Standart Paket Kontrolleri -->
+        <div class="controls-container">
+            <div class="control-row">
+                <select id="year-select">
+                    <option value="Tümü">Tüm Yıllar (22-26)</option>
+                    {% for year in years %}
+                        <option value="{{ year }}">Yıl: {{ year }}</option>
+                    {% endfor %}
+                </select>
+                <button class="btn btn-random" onclick="openPack('random', document.getElementById('year-select').value)">🎲 Rastgele Aç (200c)</button>
+            </div>
+            
+            <div class="control-row">
+                <select id="pack-select">
+                    {% for pack in packs %}
+                        <option value="{{ pack }}">{{ pack }}</option>
+                    {% endfor %}
+                </select>
+                <button class="btn" onclick="openPack('selected', document.getElementById('pack-select').value)">📦 Paketi Aç</button>
+            </div>
+
+            <!-- Genel Bölgeden 15'li Paket -->
+            <div class="control-row" style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 12px;">
+                <select id="category-select">
+                    {% for cat in categories %}
+                        <option value="{{ cat }}">{{ cat }} Grubu</option>
+                    {% endfor %}
+                </select>
+                <button class="btn btn-15" onclick="openPack('position', document.getElementById('category-select').value)">🔥 Bölgeden 15'li (300c)</button>
+            </div>
+
+            <!-- Spesifik Her Bir Mevki Seçmeli 15'li Paket (400 Coins) -->
+            <div class="control-row" style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 12px;">
+                <select id="specific-pos-select">
+                    <option value="GK">GK (Kaleci)</option>
+                    <option value="CB">CB (Stoper)</option>
+                    <option value="LB">LB (Sol Bek)</option>
+                    <option value="RB">RB (Sağ Bek)</option>
+                    <option value="DMF">DMF (Defansif Orta Saha)</option>
+                    <option value="CMF">CMF (Merkez Orta Saha)</option>
+                    <option value="AMF">AMF (Ofansif Orta Saha)</option>
+                    <option value="LWF">LWF (Sol Kanat)</option>
+                    <option value="RWF">RWF (Sağ Kanat)</option>
+                    <option value="SS">SS (İkinci Forvet)</option>
+                    <option value="CF">CF (Santrafor)</option>
+                </select>
+                <button class="btn" style="background: linear-gradient(135deg, #0284c7, #0369a1);" onclick="openPack('specific_position', document.getElementById('specific-pos-select').value)">🎯 Spesifik Mevki 15'li (400c)</button>
+            </div>
+        </div>
+
+        <!-- Epic Seviyeli Paketler -->
+        <div class="controls-container" style="border-color: #ca8a04;">
+            <h3 style="color: #fde047; margin: 0 0 10px 0; font-size: 14px;">⚡ Epic Paketler (10'lu)</h3>
+            <div class="control-row">
+                <button class="btn" style="background: linear-gradient(135deg, #ca8a04, #854d0e);" onclick="openEpicTier('82-83')">82-83 Epic (250c)</button>
+                <button class="btn" style="background: linear-gradient(135deg, #ca8a04, #854d0e);" onclick="openEpicTier('84-85')">84-85 Epic (350c)</button>
+                <button class="btn" style="background: linear-gradient(135deg, #eab308, #a16207);" onclick="openEpicTier('high')">86-89 Epic (500c)</button>
+            </div>
+            <div class="control-row" style="margin-top: 5px;">
+                <button class="btn" style="background: linear-gradient(135deg, #ca8a04, #65a30d); width: 100%;" onclick="openAllPool('epic')">🌟 Epic Özel Agent (400 Coins)</button>
+            </div>
+        </div>
+
+        <!-- Big Time Seviyeli Paketler -->
+        <div class="controls-container" style="border-color: #9333ea;">
+            <h3 style="color: #d8b4fe; margin: 0 0 10px 0; font-size: 14px;">🔥 Big Time Paketler (10'lu)</h3>
+            <div class="control-row">
+                <button class="btn" style="background: linear-gradient(135deg, #9333ea, #6b21a8);" onclick="openBigTimeTier('82-83')">82-83 Big Time (250c)</button>
+                <button class="btn" style="background: linear-gradient(135deg, #9333ea, #6b21a8);" onclick="openBigTimeTier('84-85')">84-85 Big Time (350c)</button>
+                <button class="btn" style="background: linear-gradient(135deg, #c084fc, #7e22ce);" onclick="openBigTimeTier('high')">86-90 Big Time (500c)</button>
+            </div>
+            <div class="control-row" style="margin-top: 5px;">
+                <button class="btn" style="background: linear-gradient(135deg, #9333ea, #9333ea); width: 100%;" onclick="openAllPool('big-time')">🌟 Big Time Özel Agent (400 Coins)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kadro Aksiyon Butonları -->
+    <div id="action-bar" class="add-action-bar" style="display: none;">
+        <button class="add-btn" onclick="openAddPlayerModal()">➕ Paketten Oyuncu Ekle</button>
+        <button class="manual-btn" onclick="openManualAddModal()">✨ Manuel Oyuncu Ekle</button>
+    </div>
+
+    <!-- Transfer Pazarı Aksiyon Barı -->
+    <div id="market-action-bar" class="add-action-bar" style="display: none;">
+        <button class="add-btn" onclick="openAddPlayerModal()">➕ Paketten Oyuncu Ekle</button>
+        <button class="manual-btn" onclick="openManualAddModal()">✨ Manuel Oyuncu Ekle</button>
+        <button class="btn" style="background: linear-gradient(135deg, #8b5cf6, #6d28d9); padding: 9px 18px; font-size: 13px;" onclick="openRandomMarketModal()">🎲 Rastgele 2 Oyuncu Vitrine Fırlat</button>
+    </div>
+
+    <!-- Lig & Krallık Görünüm Alanı -->
+    <div id="league-view" class="view-section">
+        <div class="controls-container" style="max-width: 850px;">
+            <h3 style="color:#fde047; margin:0 0 10px 0;">⚽ Maç Skoru ve Sonuç Kaydet</h3>
+            <div class="control-row">
+                <span style="font-weight:bold; color:#38bdf8;">312.5</span>
+                <input type="number" id="match-t1-score" value="0" style="width:50px; text-align:center; padding:5px; background:#020617; color:#fff; border:1px solid #38bdf8; border-radius:6px;">
+                <span>-</span>
+                <input type="number" id="match-t2-score" value="0" style="width:50px; text-align:center; padding:5px; background:#020617; color:#fff; border:1px solid #38bdf8; border-radius:6px;">
+                <span style="font-weight:bold; color:#f472b6;">Abo Cumba FC</span>
+            </div>
+            <div class="control-row" style="margin-top:5px; gap: 8px;">
+                <select id="match-winner-select" style="min-width: 150px;">
+                    <option value="1">Kazanan: 312.5</option>
+                    <option value="2">Kazanan: Abo Cumba FC</option>
+                </select>
+                <select id="match-type-select" style="min-width: 170px;">
+                    <option value="normal">Normal Sürede (3 Puan)</option>
+                    <option value="uzatma">Uzatmalarda (2 Puan)</option>
+                    <option value="penalti">Penaltılarda (1 Puan)</option>
+                </select>
+                <button class="btn" onclick="submitMatchScore()">Skoru Tabloya İşle</button>
+                <button class="delete-btn" style="width:auto; padding:9px 14px;" onclick="resetLeague()">Sıfırla</button>
+            </div>
+        </div>
+
+        <table class="league-table">
+            <thead>
+                <tr>
+                    <th>Takım</th>
+                    <th>O</th>
+                    <th>G (3P)</th>
+                    <th>UZ (2P)</th>
+                    <th>PENS (1P)</th>
+                    <th>M</th>
+                    <th>AG</th>
+                    <th>YG</th>
+                    <th>AV</th>
+                    <th>Puan</th>
+                </tr>
+            </thead>
+            <tbody id="league-table-body"></tbody>
+        </table>
+
+        <div class="kings-container">
+            <!-- Gol Krallığı -->
+            <div class="king-card">
+                <h3 style="color:#fde047; margin-top:0;">⚽ Gol Krallığı</h3>
+                <div style="margin-bottom:10px; display:flex; gap:5px; flex-wrap:wrap;">
+                    <select id="goal-player-select" style="flex:1; min-width:140px; font-size:11px;">
+                        <option value="">Oyuncu Seç...</option>
+                    </select>
+                    <input type="number" id="goal-count-input" value="1" min="1" style="width:50px; text-align:center; background:#020617; color:#fff; border:1px solid #38bdf8; border-radius:6px;">
+                    <button class="action-btn" style="width:auto; padding:6px 12px;" onclick="addGoalStat()">Gol Ekle</button>
+                </div>
+                <div id="goal-kings-list" style="display:flex; flex-direction:column; gap:4px; max-height:220px; overflow-y:auto;"></div>
+            </div>
+
+            <!-- Asist Krallığı -->
+            <div class="king-card">
+                <h3 style="color:#38bdf8; margin-top:0;">🎯 Asist Krallığı</h3>
+                <div style="margin-bottom:10px; display:flex; gap:5px; flex-wrap:wrap;">
+                    <select id="assist-player-select" style="flex:1; min-width:140px; font-size:11px;">
+                        <option value="">Oyuncu Seç...</option>
+                    </select>
+                    <input type="number" id="assist-count-input" value="1" min="1" style="width:50px; text-align:center; background:#020617; color:#fff; border:1px solid #38bdf8; border-radius:6px;">
+                    <button class="action-btn" style="width:auto; padding:6px 12px;" onclick="addAssistStat()">Asist Ekle</button>
+                </div>
+                <div id="assist-kings-list" style="display:flex; flex-direction:column; gap:4px; max-height:220px; overflow-y:auto;"></div>
+            </div>
+        </div>
+
+        <!-- Maç Kayıtları Geçmişi -->
+        <div class="match-history-box">
+            <h3 style="color:#fde047; margin-top:0; font-size: 14px;">📜 Maç Kayıtları Geçmişi</h3>
+            <div id="match-history-list" style="display:flex; flex-direction:column; gap:6px; max-height:180px; overflow-y:auto;">
+                <p style="color:#94a3b8; font-size:11px;">Henüz kaydedilmiş maç yok.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Oyuncu Kartlarının Listelendiği Ana Alan -->
+    <div id="players-container" class="players-container vertical"></div>
+
+    <div id="modal" onclick="closeModal(event)">
+        <div class="modal-content" id="modal-box">
+            <img id="modal-img" src="" alt="">
+            <h2 id="modal-name"></h2>
+            <p id="modal-position"></p>
+            <p id="modal-rating"></p>
+            <p id="modal-source" style="color: #38bdf8; font-weight: bold;"></p>
+            <div id="modal-action-area"></div>
+            <button class="close-btn" onclick="closeModalDirect()">Kapat</button>
+        </div>
+    </div>
+
+    <!-- PAKETTEN OYUNCU EKLEME MODALI -->
+    <div id="add-player-modal" onclick="closeAddModal(event)" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(2,6,23,0.85); justify-content: center; align-items: center; z-index: 1000;">
+        <div class="modal-content" style="width: 400px;">
+            <h3 style="color:#fde047; margin-top:0;">Paketten Oyuncu Seç</h3>
+            <select id="modal-pack-select" style="width:100%; margin-bottom:10px;" onchange="loadModalPlayers(this.value)">
+                <option value="">Paket Seçin...</option>
+            </select>
+            <input type="text" id="modal-search-input" placeholder="Futbolcu ara..." style="width:100%; padding:6px; margin-bottom:10px; background:#020617; border:1px solid #38bdf8; color:#fff; border-radius:6px; outline:none;" oninput="filterModalPlayers()">
+            <div id="modal-players-list" style="max-height: 280px; overflow-y: auto; text-align: left; display: flex; flex-direction: column; gap: 6px;">
+                <p style="color:#94a3b8; font-size:11px; text-align:center;">Lütfen yukarıdan bir paket seçin...</p>
+            </div>
+            <button class="close-btn" onclick="document.getElementById('add-player-modal').style.display='none'">İptal</button>
+        </div>
+    </div>
+
+    <!-- MANUEL ÖZEL OYUNCU EKLEME MODALI -->
+    <div id="manual-add-modal" onclick="closeManualModal(event)" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(2,6,23,0.85); justify-content: center; align-items: center; z-index: 1000;">
+        <div class="modal-content" style="width: 360px; text-align: left;">
+            <h3 style="color:#fde047; margin-top:0; text-align:center;">✨ Manuel Oyuncu Ekle</h3>
+            <label style="font-size:11px; color:#38bdf8; font-weight:bold;">Oyuncu Adı:</label>
+            <input type="text" id="manual-name" placeholder="Örn: Alex de Souza" style="width:100%; padding:6px; margin-bottom:8px; background:#020617; border:1px solid #38bdf8; color:#fff; border-radius:6px; outline:none;">
+            
+            <label style="font-size:11px; color:#38bdf8; font-weight:bold;">Mevki:</label>
+            <select id="manual-position" style="width:100%; margin-bottom:8px;">
+                <option value="GK">GK (Kaleci)</option>
+                <option value="CB">CB (Stoper)</option>
+                <option value="LB">LB (Sol Bek)</option>
+                <option value="RB">RB (Sağ Bek)</option>
+                <option value="DMF">DMF (Def. Orta Saha)</option>
+                <option value="CMF">CMF (Merkez Orta Saha)</option>
+                <option value="AMF">AMF (Ofansif Orta Saha)</option>
+                <option value="LWF">LWF (Sol Kanat)</option>
+                <option value="RWF">RWF (Sağ Kanat)</option>
+                <option value="SS">SS (İkinci Forvet)</option>
+                <option value="CF">CF (Santrafor)</option>
+            </select>
+
+            <label style="font-size:11px; color:#38bdf8; font-weight:bold;">Reyting (OVR):</label>
+            <input type="number" id="manual-rating" value="88" min="50" max="99" style="width:100%; padding:6px; margin-bottom:8px; background:#020617; border:1px solid #38bdf8; color:#fff; border-radius:6px; outline:none;">
+
+            <label style="font-size:11px; color:#38bdf8; font-weight:bold;">Fotoğraf URL (Görsel Linki):</label>
+            <input type="text" id="manual-img-url" placeholder="https://... (Resim linki)" style="width:100%; padding:6px; margin-bottom:12px; background:#020617; border:1px solid #38bdf8; color:#fff; border-radius:6px; outline:none;">
+
+            <button class="action-btn" onclick="submitManualPlayer()" style="width:100%; padding:8px; font-weight:bold;">Kadroya Ekle</button>
+            <button class="close-btn" onclick="document.getElementById('manual-add-modal').style.display='none'" style="width:100%;">İptal</button>
+        </div>
+    </div>
+
+    <!-- RASTGELE 2 OYUNCU VİTRİNE FIRLATMA MODALI -->
+    <div id="random-market-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(2,6,23,0.85); justify-content: center; align-items: center; z-index: 1000;">
+        <div class="modal-content" style="width: 420px; max-height: 90vh;">
+            <h3 style="color:#fde047; margin-top:0;">🎲 Vitrine Rastgele 2 Oyuncu Fırlat</h3>
+            <p style="font-size:11px; color:#94a3b8; margin-bottom:12px;">Aşağıdaki rastgele gelen oyunculara coins fiyatı belirleyip pazara ekleyebilirsin:</p>
+            <div id="random-market-players-list" style="display: flex; flex-direction: column; gap: 10px; max-height: 320px; overflow-y: auto; text-align: left;">
+                <!-- Dinamik Doldurulacak -->
+            </div>
+            <button class="action-btn" style="width:100%; padding:9px; margin-top:12px; font-weight:bold;" onclick="submitRandomMarketPlayers()">Pazara Fırlat 🚀</button>
+            <button class="close-btn" onclick="document.getElementById('random-market-modal').style.display='none'" style="width:100%;">İptal</button>
+        </div>
+    </div>
+
+    <script>
+        let activePlayer = 1;
+        let gameState = { p1_coins: 100000, p2_coins: 100000, p1_squad: [], p2_squad: [], market: [], teams: {}, goal_kings: [], assist_kings: [], match_history: [] };
+        let currentView = 'pack';
+        let currentPackPlayersCache = [];
+        let activeFilteredPlayers = [];
+        let randomMarketCache = [];
+
+        function updateState() {
+            fetch('/api/state')
+                .then(res => res.json())
+                .then(data => {
+                    gameState = data;
+                    document.getElementById('p1-budget-input').value = gameState.p1_coins;
+                    document.getElementById('p2-budget-input').value = gameState.p2_coins;
+                    
+                    if (currentView === 'squad') renderSquad();
+                    if (currentView === 'market') renderMarket();
+                    if (currentView === 'league') renderLeagueTab();
+                });
+        }
+
+        function updateBudget(playerId) {
+            const inputId = playerId === 1 ? 'p1-budget-input' : 'p2-budget-input';
+            const val = document.getElementById(inputId).value;
+            if (!val || val < 0) { alert('Geçerli bir bütçe girin!'); return; }
+
+            fetch('/api/update-budget', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ player_id: playerId, coins: val })
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert(data.message || data.error);
+                updateState();
+            });
+        }
+
+        function toggleActivePlayer() {
+            activePlayer = activePlayer === 1 ? 2 : 1;
+            const teamNames = { 1: "312.5", 2: "Abo Cumba FC" };
+            document.getElementById('active-turn-label').innerText = `Sıra: ${teamNames[activePlayer]}`;
+            if (currentView === 'squad') {
+                document.getElementById('pack-title').innerText = `${teamNames[activePlayer]} Kadrosu`;
+                renderSquad();
+            }
+        }
+
+        function switchTab(tab) {
+            currentView = tab;
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
+            
+            const container = document.getElementById('players-container');
+            container.innerHTML = '';
+            
+            document.getElementById('action-bar').style.display = 'none';
+            document.getElementById('market-action-bar').style.display = 'none';
+
+            const teamNames = { 1: "312.5", 2: "Abo Cumba FC" };
+
+            if (tab === 'pack') {
+                event.target.classList.add('active');
+                document.getElementById('pack-view').classList.add('active');
+                document.getElementById('pack-title').innerText = 'Paket Aç ve Kadronu Kur';
+                container.className = 'players-container vertical';
+            } else if (tab === 'squad') {
+                event.target.classList.add('active');
+                document.getElementById('pack-title').innerText = `${teamNames[activePlayer]} Kadrosu`;
+                document.getElementById('action-bar').style.display = 'flex';
+                container.className = 'players-container vertical';
+                renderSquad();
+            } else if (tab === 'market') {
+                event.target.classList.add('active');
+                document.getElementById('pack-title').innerText = 'Transfer Pazarı (Satıştaki Oyuncular)';
+                document.getElementById('market-action-bar').style.display = 'flex';
+                container.className = 'players-container horizontal';
+                renderMarket();
+            } else if (tab === 'league') {
+                event.target.classList.add('active');
+                document.getElementById('league-view').classList.add('active');
+                document.getElementById('pack-title').innerText = '🏆 Lig Puan Durumu & Gol/Asist Krallığı';
+                renderLeagueTab();
+            }
+        }
+
+        function openRandomMarketModal() {
+            fetch('/api/get-random-market-players')
+                .then(res => res.json())
+                .then(players => {
+                    if (players.error) { alert(players.error); return; }
+                    randomMarketCache = players;
+                    const listDiv = document.getElementById('random-market-players-list');
+                    listDiv.innerHTML = '';
+
+                    players.forEach((player, index) => {
+                        const imgSrc = player.res_url || player.resim_url || '';
+                        listDiv.innerHTML += `
+                            <div style="background:#020617; padding:8px; border-radius:8px; border:1px solid rgba(56,189,248,0.3); display:flex; align-items:center; gap:10px;">
+                                <img src="${imgSrc}" style="width:45px; height:45px; object-fit:contain;">
+                                <div style="flex:1;">
+                                    <h4 style="margin:0; font-size:12px; color:#f8fafc;">${player.isim}</h4>
+                                    <p style="margin:2px 0; font-size:10px; color:#94a3b8;">Mevki: ${player.mevki || 'N/A'} | OVR: ${player.reyting || 'N/A'}</p>
+                                    <span class="pack-tag" style="display:inline-block; font-size:8px; padding:1px 4px;">📦 ${player.kaynak_paket || 'Özel Paket'}</span>
+                                </div>
+                                <div style="width: 90px;">
+                                    <label style="font-size:9px; color:#fde047; font-weight:bold; display:block;">Coins Fiyatı:</label>
+                                    <input type="number" id="rand-price-${index}" value="2000" min="0" style="width:100%; padding:4px; font-size:11px; background:#0f172a; color:#fde047; border:1px solid #facc15; border-radius:6px; text-align:center; font-weight:bold;">
+                                </div>
+                            </div>
+                        `;
+                    });
+
+                    document.getElementById('random-market-modal').style.display = 'flex';
+                });
+        }
+
+        function submitRandomMarketPlayers() {
+            const items = [];
+            randomMarketCache.forEach((player, index) => {
+                const priceVal = document.getElementById(`rand-price-${index}`).value;
+                items.push({
+                    player: player,
+                    price: parseInt(priceVal) || 1000
+                });
+            });
+
+            fetch('/api/add-batch-to-market', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ items: items })
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert(data.message);
+                document.getElementById('random-market-modal').style.display = 'none';
+                updateState();
+            });
+        }
+
+        function renderLeagueTab() {
+            const tbody = document.getElementById('league-table-body');
+            tbody.innerHTML = '';
+
+            const t1 = gameState.teams['1'];
+            const t2 = gameState.teams['2'];
+            const teamsArr = [
+                { id: '1', ...t1, av: t1.AG - t1.YG },
+                { id: '2', ...t2, av: t2.AG - t2.YG }
+            ];
+            teamsArr.sort((a,b) => b.P - a.P || b.av - a.av || b.AG - a.AG);
+
+            teamsArr.forEach(t => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td style="font-weight:bold; color:${t.id == '1' ? '#38bdf8' : '#f472b6'}; text-align:left;">${t.name}</td>
+                        <td>${t.O}</td><td>${t.G}</td><td>${t.UZ}</td><td>${t.PENS}</td><td>${t.M}</td><td>${t.AG}</td><td>${t.YG}</td><td>${t.av > 0 ? '+' + t.av : t.av}</td>
+                        <td style="font-weight:bold; color:#fde047;">${t.P}</td>
+                    </tr>
+                `;
+            });
+
+            const allPlayersSelectOptions = '<option value="">Oyuncu Seç...</option>' + 
+                gameState.p1_squad.map(p => `<option value="${p.isim}|1|${p.res_url || p.resim_url || ''}|${p.mevki || 'N/A'}|${p.reyting || 'N/A'}">[312.5] ${p.isim} (${p.mevki || 'N/A'})</option>`).join('') +
+                gameState.p2_squad.map(p => `<option value="${p.isim}|2|${p.res_url || p.resim_url || ''}|${p.mevki || 'N/A'}|${p.reyting || 'N/A'}">[Abo Cumba] ${p.isim} (${p.mevki || 'N/A'})</option>`).join('');
+
+            document.getElementById('goal-player-select').innerHTML = allPlayersSelectOptions;
+            document.getElementById('assist-player-select').innerHTML = allPlayersSelectOptions;
+
+            const goalList = document.getElementById('goal-kings-list');
+            goalList.innerHTML = gameState.goal_kings.length === 0 ? '<p style="color:#94a3b8; font-size:11px;">Henüz gol kaydedilmedi.</p>' : '';
+            gameState.goal_kings.forEach(item => {
+                const teamName = item.team_id == '1' ? '312.5' : 'Abo Cumba FC';
+                const teamColor = item.team_id == '1' ? '#38bdf8' : '#f472b6';
+                const imgSrc = item.res_url || '';
+                goalList.innerHTML += `
+                    <div style="display:flex; justify-content:space-between; align-items:center; background:#020617; padding:5px 8px; border-radius:6px; font-size:11px; border:1px solid rgba(255,255,255,0.1);">
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <img src="${imgSrc}" style="width:25px; height:25px; object-fit:contain;" alt="">
+                            <div><b>${item.player_name}</b> <span style="color:${teamColor}; font-size:10px;">(${teamName})</span></div>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <span style="color:#fde047; font-weight:bold;">⚽ ${item.goals} Gol</span>
+                            <button class="delete-btn" style="width:auto; padding:2px 6px; font-size:10px;" onclick="removeKing('goal', '${item.player_name}', '${item.team_id}')">🗑️</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            const assistList = document.getElementById('assist-kings-list');
+            assistList.innerHTML = gameState.assist_kings.length === 0 ? '<p style="color:#94a3b8; font-size:11px;">Henüz asist kaydedilmedi.</p>' : '';
+            gameState.assist_kings.forEach(item => {
+                const teamName = item.team_id == '1' ? '312.5' : 'Abo Cumba FC';
+                const teamColor = item.team_id == '1' ? '#38bdf8' : '#f472b6';
+                const imgSrc = item.res_url || '';
+                assistList.innerHTML += `
+                    <div style="display:flex; justify-content:space-between; align-items:center; background:#020617; padding:5px 8px; border-radius:6px; font-size:11px; border:1px solid rgba(255,255,255,0.1);">
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <img src="${imgSrc}" style="width:25px; height:25px; object-fit:contain;" alt="">
+                            <div><b>${item.player_name}</b> <span style="color:${teamColor}; font-size:10px;">(${teamName})</span></div>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <span style="color:#38bdf8; font-weight:bold;">🎯 ${item.assists} Asist</span>
+                            <button class="delete-btn" style="width:auto; padding:2px 6px; font-size:10px;" onclick="removeKing('assist', '${item.player_name}', '${item.team_id}')">🗑️</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            const historyList = document.getElementById('match-history-list');
+            historyList.innerHTML = gameState.match_history.length === 0 ? '<p style="color:#94a3b8; font-size:11px;">Henüz kaydedilmiş maç yok.</p>' : '';
+            gameState.match_history.forEach(matchStr => {
+                historyList.innerHTML += `<div style="background:#020617; padding:6px 10px; border-radius:6px; font-size:11px; border-left: 3px solid #fde047;">${matchStr}</div>`;
+            });
+        }
+
+        function submitMatchScore() {
+            const t1Score = document.getElementById('match-t1-score').value;
+            const t2Score = document.getElementById('match-t2-score').value;
+            const winnerId = document.getElementById('match-winner-select').value;
+            const winType = document.getElementById('match-type-select').value;
+
+            fetch('/api/update-match', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ t1_score: t1Score, t2_score: t2Score, winner_id: winnerId, win_type: winType })
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert(data.message);
+                updateState();
+            });
+        }
+
+        function resetLeague() {
+            if (!confirm('Puan tablosu, krallıklar ve maç geçmişi sıfırlansın mı?')) return;
+            fetch('/api/reset-league', { method: 'POST' })
+                .then(res => res.json())
+                .then(data => {
+                    alert(data.message);
+                    updateState();
+                });
+        }
+
+        function addGoalStat() {
+            const val = document.getElementById('goal-player-select').value;
+            const count = document.getElementById('goal-count-input').value;
+            if (!val) { alert('Lütfen bir oyuncu seçin!'); return; }
+            const [playerName, teamId, resUrl, mevki, reyting] = val.split('|');
+
+            fetch('/api/add-goal', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ player_name: playerName, team_id: teamId, goals: count, res_url: resUrl, mevki: mevki, reyting: reyting })
+            })
+            .then(res => res.json())
+            .then(data => {
+                updateState();
+            });
+        }
+
+        function addAssistStat() {
+            const val = document.getElementById('assist-player-select').value;
+            const count = document.getElementById('assist-count-input').value;
+            if (!val) { alert('Lütfen bir oyuncu seçin!'); return; }
+            const [playerName, teamId, resUrl, mevki, reyting] = val.split('|');
+
+            fetch('/api/add-assist', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ player_name: playerName, team_id: teamId, assists: count, res_url: resUrl, mevki: mevki, reyting: reyting })
+            })
+            .then(res => res.json())
+            .then(data => {
+                updateState();
+            });
+        }
+
+        function removeKing(type, playerName, teamId) {
+            fetch('/api/remove-king', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ type: type, player_name: playerName, team_id: teamId })
+            })
+            .then(res => res.json())
+            .then(data => {
+                updateState();
+            });
+        }
+
+        function openPack(mode, value) {
+            fetch('/api/open-pack', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ mode: mode, value: value, player_id: activePlayer })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.error) { alert(data.error); return; }
+                renderPackCards(data);
+                updateState();
+            });
+        }
+
+        function openEpicTier(tier) {
+            fetch('/api/open-epic-tier', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ tier: tier, player_id: activePlayer })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.error) { alert(data.error); return; }
+                renderPackCards(data);
+                updateState();
+            });
+        }
+
+        function openBigTimeTier(tier) {
+            fetch('/api/open-big-time-tier', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ tier: tier, player_id: activePlayer })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.error) { alert(data.error); return; }
+                renderPackCards(data);
+                updateState();
+            });
+        }
+
+        function openAllPool(type) {
+            const endpoint = type === 'epic' ? '/api/open-epic-all' : '/api/open-big-time-all';
+            fetch(endpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ player_id: activePlayer })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.error) { alert(data.error); return; }
+                renderPackCards(data);
+                updateState();
+            });
+        }
+
+        function renderPackCards(data) {
+            const teamNames = { 1: "312.5", 2: "Abo Cumba FC" };
+            document.getElementById('pack-title').innerText = `Açılan Paket: ${data.pack_name} (Sıra: ${teamNames[activePlayer]})`;
+            const container = document.getElementById('players-container');
+            container.className = 'players-container vertical';
+            container.innerHTML = '';
+
+            data.players.forEach(player => {
+                const card = document.createElement('div');
+                card.className = 'player-card closed';
+                const imgSrc = player.res_url || player.resim_url || '';
+
+                card.innerHTML = `
+                    <div class="card-back-text">PES 2018<br>✨ Tıkla Aç</div>
+                    <div class="card-content">
+                        <img src="${imgSrc}" alt="${player.isim || 'Oyuncu'}">
+                        <h3>${player.isim || 'Bilinmiyor'}</h3>
+                        <p>Mevki: ${player.mevki || 'N/A'}</p>
+                        <p>Reyting: ${player.reyting || 'N/A'}</p>
+                        <span class="pack-tag">📦 ${player.kaynak_paket || 'Özel Paket'}</span>
+                        <button class="action-btn" onclick="addToSquad(event, ${JSON.stringify(player).replace(/"/g, '&quot;')})">➕ Kadroma Kat</button>
+                    </div>
+                `;
+
+                card.onclick = function(e) {
+                    if (e.target.tagName === 'BUTTON' || e.target.tagName === 'INPUT') return;
+                    document.querySelectorAll('.player-card.closed').forEach(c => { c.classList.remove('closed'); });
+                    showModal(player);
+                };
+
+                container.appendChild(card);
+            });
+        }
+
+        function addToSquad(event, player) {
+            event.stopPropagation();
+            fetch('/api/add-to-squad', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ player: player, player_id: activePlayer })
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert(data.message);
+                updateState();
+            });
+        }
+
+        function renderSquad() {
+            const container = document.getElementById('players-container');
+            container.className = 'players-container vertical';
+            container.innerHTML = '';
+            const squad = activePlayer === 1 ? gameState.p1_squad : gameState.p2_squad;
+
+            if (squad.length === 0) {
+                container.innerHTML = '<p style="color: #94a3b8; font-size: 14px;">Kadronuzda henüz oyuncu yok. Paket açarak veya manuel ekleyin!</p>';
+                return;
+            }
+
+            const groups = {
+                "🧤 Kaleciler (GK)": [],
+                "🛡️ Defanslar (CB, LB, RB, LWB, RWB)": [],
+                "⚡ Orta Sahalar (DMF, CMF, AMF, LMF, RMF, LM, RM)": [],
+                "🎯 Forvetler (CF, SS, LWF, RWF, ST)": []
+            };
+
+            squad.forEach(player => {
+                const pos = (player.mevki || 'N/A').toUpperCase();
+                if (pos === 'GK') {
+                    groups["🧤 Kaleciler (GK)"].push(player);
+                } else if (['CB', 'LB', 'RB', 'LWB', 'RWB'].includes(pos)) {
+                    groups["🛡️ Defanslar (CB, LB, RB, LWB, RWB)"].push(player);
+                } else if (['DMF', 'CMF', 'AMF', 'LMF', 'RMF', 'LM', 'RM'].includes(pos)) {
+                    groups["⚡ Orta Sahalar (DMF, CMF, AMF, LMF, RMF, LM, RM)"].push(player);
+                } else {
+                    groups["🎯 Forvetler (CF, SS, LWF, RWF, ST)"].push(player);
+                }
+            });
+
+            for (const [groupName, playersList] of Object.entries(groups)) {
+                if (playersList.length === 0) continue;
+
+                const sectionDiv = document.createElement('div');
+                sectionDiv.className = 'squad-section';
+                sectionDiv.innerHTML = `<div class="squad-section-title">${groupName} (${playersList.length})</div>`;
+
+                const rowDiv = document.createElement('div');
+                rowDiv.style.cssText = 'display: flex; flex-wrap: wrap; gap: 15px; justify-content: flex-start;';
+
+                playersList.forEach(player => {
+                    const card = document.createElement('div');
+                    card.className = 'player-card';
+                    const imgSrc = player.res_url || player.resim_url || '';
+                    card.innerHTML = `
+                        <div class="card-content" onclick="showModal(${JSON.stringify(player).replace(/"/g, '&quot;')})">
+                            <img src="${imgSrc}" alt="${player.isim || 'Oyuncu'}">
+                            <h3>${player.isim || 'Bilinmiyor'}</h3>
+                            <p>Mevki: ${player.mevki || 'N/A'}</p>
+                            <p>Reyting: ${player.reyting || 'N/A'}</p>
+                            <span class="pack-tag">📦 ${player.kaynak_paket || 'Özel Paket'}</span>
+                            ${player.on_market ? '<span class="market-badge">🛒 Pazarda</span>' : ''}
+                            <div class="coin-input-group" onclick="event.stopPropagation()">
+                                <input type="number" id="coin-input-${player.isim.replace(/\s+/g, '')}" class="coin-input" value="${player.coins || 1000}" min="0">
+                                <button class="save-coin-btn" onclick="updateCoins('${player.isim}')">💾</button>
+                            </div>
+                            <button class="action-btn" onclick="sellPlayer(event, '${player.isim}')">🏷️ Pazara Koy</button>
+                            <button class="delete-btn" onclick="removeFromSquad(event, '${player.isim}')">🗑️ Sil</button>
+                        </div>
+                    `;
+                    rowDiv.appendChild(card);
+                });
+
+                sectionDiv.appendChild(rowDiv);
+                container.appendChild(sectionDiv);
+            }
+        }
+
+        function updateCoins(playerName) {
+            const inputId = `coin-input-${playerName.replace(/\s+/g, '')}`;
+            const val = document.getElementById(inputId).value;
+            if (!val || val < 0) { alert('Geçerli bir coins girin!'); return; }
+
+            fetch('/api/update-player-coins', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ player_name: playerName, coins: val, player_id: activePlayer })
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert(data.message || data.error);
+                updateState();
+            });
+        }
+
+        function sellPlayer(event, playerName) {
+            event.stopPropagation();
+            fetch('/api/sell-player', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ player_name: playerName, player_id: activePlayer })
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert(data.message || data.error);
+                updateState();
+            });
+        }
+
+        function removeFromSquad(event, playerName) {
+            event.stopPropagation();
+            if (!confirm(`${playerName} adlı oyuncuyu silmek istediğine emin misin?`)) return;
+
+            fetch('/api/remove-from-squad', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ player_name: playerName, player_id: activePlayer })
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert(data.message || data.error);
+                updateState();
+            });
+        }
+
+        function renderMarket() {
+            const container = document.getElementById('players-container');
+            container.className = 'players-container horizontal';
+            container.innerHTML = '';
+            const market = gameState.market;
+
+            if (market.length === 0) {
+                container.innerHTML = '<p style="color: #94a3b8; font-size: 14px;">Transfer pazarında şu an hiç oyuncu yok.</p>';
+                return;
+            }
+
+            market.forEach(item => {
+                const player = item.player;
+                const card = document.createElement('div');
+                card.className = 'player-card';
+                const imgSrc = player.res_url || player.resim_url || '';
+                const teamNames = { 1: "312.5", 2: "Abo Cumba FC" };
+                
+                let sellerText = `Satıcı: ${teamNames[item.seller_id]}`;
+                let actionArea = '';
+
+                if (item.seller_id === 'system') {
+                    sellerText = `Satıcı: 🤖 Sistem`;
+                    actionArea = `
+                        <button class="action-btn" onclick="buyPlayer(event, '${player.isim}')">🛒 Satın Al</button>
+                        <button class="delete-btn" onclick="removeFromMarket(event, '${player.isim}')">🗑️ İlanı Kaldır</button>
+                    `;
+                } else if (item.seller_id !== activePlayer) {
+                    actionArea = `<button class="action-btn" onclick="buyPlayer(event, '${player.isim}')">🛒 Satın Al</button>`;
+                } else {
+                    actionArea = `<span style="font-size: 10px; color: #fde047; display:block; margin-top:2px; font-weight:bold;">Senin İlanın</span><button class="delete-btn" onclick="removeFromMarket(event, '${player.isim}')">🗑️ İlanı Kaldır</button>`;
+                }
+
+                card.innerHTML = `
+                    <div class="card-content" onclick="showModal(${JSON.stringify(player).replace(/"/g, '&quot;')})">
+                        <img src="${imgSrc}" alt="${player.isim || 'Oyuncu'}">
+                        <h3>${player.isim || 'Bilinmiyor'}</h3>
+                        <p>Mevki: ${player.mevki || 'N/A'}</p>
+                        <p>Reyting: ${player.reyting || 'N/A'}</p>
+                        <span class="pack-tag">📦 ${player.kaynak_paket || 'Özel Paket'}</span>
+                        <p style="color: #fde047; font-weight: bold; margin-top: 3px; text-shadow: 0 0 5px rgba(253,224,71,0.4);">💰 ${item.price.toLocaleString()}</p>
+                        <p style="font-size: 9px; color: #94a3b8;">${sellerText}</p>
+                        ${actionArea}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function removeFromMarket(event, playerName) {
+            event.stopPropagation();
+            fetch('/api/remove-from-market', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ player_name: playerName })
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert(data.message || data.error);
+                updateState();
+            });
+        }
+
+        function buyPlayer(event, playerName) {
+            event.stopPropagation();
+            fetch('/api/buy-player', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ player_name: playerName, player_id: activePlayer })
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert(data.message || data.error);
+                updateState();
+            });
+        }
+
+        function showModal(player) {
+            document.getElementById('modal-img').src = player.res_url || player.resim_url || '';
+            document.getElementById('modal-name').innerText = player.isim || 'Bilinmiyor';
+            document.getElementById('modal-position').innerText = `Mevki: ${player.mevki || 'N/A'}`;
+            document.getElementById('modal-rating').innerText = `Reyting: ${player.reyting || 'N/A'}`;
+            document.getElementById('modal-source').innerText = `📦 Paket: ${player.kaynak_paket || 'Özel Paket'}`;
+            document.getElementById('modal').style.display = 'flex';
+        }
+
+        function closeModalDirect() { document.getElementById('modal').style.display = 'none'; }
+        function closeModal(event) { if (event.target.id === 'modal') closeModalDirect(); }
+
+        function openAddPlayerModal() {
+            fetch('/api/get-pack-names')
+                .then(res => res.json())
+                .then(packs => {
+                    const select = document.getElementById('modal-pack-select');
+                    select.innerHTML = '<option value="">Paket Seçin...</option>';
+                    packs.forEach(packName => {
+                        select.innerHTML += `<option value="${packName}">${packName}</option>`;
+                    });
+                    document.getElementById('modal-players-list').innerHTML = '<p style="color:#94a3b8; font-size:11px; text-align:center;">Lütfen yukarıdan bir paket seçin...</p>';
+                    document.getElementById('modal-search-input').value = '';
+                    currentPackPlayersCache = [];
+                    document.getElementById('add-player-modal').style.display = 'flex';
+                });
+        }
+
+        function openManualAddModal() {
+            document.getElementById('manual-name').value = '';
+            document.getElementById('manual-rating').value = '88';
+            document.getElementById('manual-img-url').value = '';
+            document.getElementById('manual-add-modal').style.display = 'flex';
+        }
+
+        function submitManualPlayer() {
+            const isim = document.getElementById('manual-name').value;
+            const mevki = document.getElementById('manual-position').value;
+            const reyting = document.getElementById('manual-rating').value;
+            const resUrl = document.getElementById('manual-img-url').value;
+
+            if (!isim) { alert('Lütfen oyuncu adını girin!'); return; }
+
+            fetch('/api/add-manual-player', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ player_id: activePlayer, isim: isim, mevki: mevki, reyting: reyting, res_url: resUrl })
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert(data.message || data.error);
+                if (data.success) {
+                    document.getElementById('manual-add-modal').style.display = 'none';
+                    updateState();
+                }
+            });
+        }
+
+        function loadModalPlayers(packName) {
+            const listDiv = document.getElementById('modal-players-list');
+            if (!packName) {
+                listDiv.innerHTML = '<p style="color:#94a3b8; font-size:11px; text-align:center;">Lütfen yukarıdan bir paket seçin...</p>';
+                currentPackPlayersCache = [];
+                return;
+            }
+
+            listDiv.innerHTML = '<p style="color:#38bdf8; font-size:11px; text-align:center;">Yükleniyor...</p>';
+
+            fetch('/api/get-pack-players', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ pack_name: packName })
+            })
+            .then(res => res.json())
+            .then(players => {
+                currentPackPlayersCache = players;
+                renderPlayerRows(currentPackPlayersCache);
+            });
+        }
+
+        function filterModalPlayers() {
+            const query = document.getElementById('modal-search-input').value.toLowerCase();
+            const filtered = currentPackPlayersCache.filter(p => p.isim && p.isim.toLowerCase().includes(query));
+            renderPlayerRows(filtered);
+        }
+
+        function renderPlayerRows(playersArray) {
+            const listDiv = document.getElementById('modal-players-list');
+            listDiv.innerHTML = '';
+            activeFilteredPlayers = playersArray;
+
+            if (playersArray.length === 0) {
+                listDiv.innerHTML = '<p style="color:#94a3b8; font-size:11px; text-align:center;">Oyuncu bulunamadı.</p>';
+                return;
+            }
+
+            const slicedPlayers = playersArray.slice(0, 50);
+
+            slicedPlayers.forEach((player, index) => {
+                const imgSrc = player.res_url || player.resim_url || '';
+                const row = document.createElement('div');
+                row.style.cssText = 'display:flex; justify-content:space-between; align-items:center; background:#020617; padding:6px 10px; border-radius:6px; font-size:11px; border:1px solid rgba(56,189,248,0.2);';
+                row.innerHTML = `
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <img src="${imgSrc}" style="width:25px; height:25px; object-fit:contain;">
+                        <span><b>${player.isim}</b> (Reyting: ${player.reyting} - ${player.mevki || 'N/A'})</span>
+                    </div>
+                    <button class="action-btn" style="width:auto; padding:3px 8px;" onclick="addSpecificPlayerByIndex(${index})">Ekle</button>
+                `;
+                listDiv.appendChild(row);
+            });
+
+            if (playersArray.length > 50) {
+                const infoP = document.createElement('p');
+                infoP.style.cssText = 'color: #fde047; font-size: 10px; text-align: center; margin: 5px 0;';
+                infoP.innerText = `* Çok fazla sonuç var, ilk 50 gösteriliyor. Aramayı daraltın.`;
+                listDiv.appendChild(infoP);
+            }
+        }
+
+        function addSpecificPlayerByIndex(index) {
+            const player = activeFilteredPlayers[index];
+            if (!player) return;
+
+            fetch('/api/add-to-squad', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ player: player, player_id: activePlayer })
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert(data.message);
+                updateState();
+                document.getElementById('add-player-modal').style.display = 'none';
+            });
+        }
+
+        function closeAddModal(event) {
+            if (event.target.id === 'add-player-modal') {
+                document.getElementById('add-player-modal').style.display = 'none';
+            }
+        }
+
+        function closeManualModal(event) {
+            if (event.target.id === 'manual-add-modal') {
+                document.getElementById('manual-add-modal').style.display = 'none';
+            }
+        }
+
+        updateState();
+    </script>
+
+</body>
+</html>
